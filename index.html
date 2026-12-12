@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>polka glossy — template by zxo</title>
+  <style>
+    :root {
+      --cream: #fff9f5;
+      --cream-box: #fffdfb;
+      --dot-pink: #f8c6d4;
+      --pink-soft: #ffe3ec;
+      --pink-mid: #ff94b4;
+      --pink-deep: #e36289;
+      --brown: #6e4538;
+      --brown-soft: #966859;
+      --shadow-tint: rgba(110, 69, 56, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--brown);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(var(--dot-pink) 24%, transparent 25%),
+        radial-gradient(var(--dot-pink) 24%, transparent 25%);
+      background-position: 0 0, 18px 18px;
+      background-size: 36px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    /* Main Compact Window */
+    .window-wrap {
+      width: min(540px, 100%);
+      background: var(--cream-box);
+      border: 3px solid var(--brown);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--shadow-tint), inset 0 3px 8px #ffffff;
+      overflow: hidden;
+    }
+
+    /* Glossy Browser / Window Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: linear-gradient(180deg, #ffbfd2 0%, #ff9ab8 55%, #f47ea2 100%);
+      border-bottom: 3px solid var(--brown);
+      box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.75);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+    }
+
+    .bar-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bar-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fff9f5;
+      border: 2px solid var(--brown);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Navigation Tabs (Glossy Jelly Pills) */
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 1;
+      min-width: 85px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--brown);
+      background: linear-gradient(180deg, #ffffff 0%, #ffedf3 100%);
+      border: 2.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--brown), inset 0 2px 3px #ffffff;
+      transition: transform 0.08s ease;
+    }
+
+    .tab-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 14%;
+      width: 72%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, #ffb0c8 0%, var(--pink-mid) 55%, var(--pink-deep) 100%);
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--brown);
+    }
+
+    /* Inner Content Area */
+    .content-area {
+      padding: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Header Card */
+    .hero-box {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #fff6f9;
+      border: 2.5px solid var(--brown);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-frame {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 2.5px solid var(--brown);
+      background: linear-gradient(135deg, #ffd6e3, #fff6ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--brown-soft);
+      text-align: center;
+      box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-info h1 {
+      margin: 0 0 3px;
+      font-size: 1.25rem;
+      color: var(--pink-deep);
+    }
+
+    .tag-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .mini-pill {
+      background: #fff;
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .hero-info p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    /* Two-Column Bento Strip */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 2.5px solid var(--brown);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .card-title {
+      display: inline-block;
+      background: var(--pink-soft);
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .info-card p, .info-card ul {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      padding-left: 16px;
+    }
+
+    .info-card p {
+      padding-left: 0;
+    }
+
+    /* Compact Table */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1.5px dashed #eec4d1;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table td:first-child {
+      font-weight: 800;
+      color: var(--pink-deep);
+      width: 34%;
+    }
+
+    /* Glossy Link Buttons */
+    .link-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .jelly-link {
+      position: relative;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--brown);
+      background: linear-gradient(180deg, #ffffff 0%, #ffe6ee 100%);
+      border: 2.5px solid var(--brown);
+      border-radius: 14px;
+      padding: 9px 10px;
+      box-shadow: 0 3px 0 var(--brown), inset 0 2px 3px #ffffff;
+      transition: transform 0.08s ease;
+    }
+
+    .jelly-link::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10%;
+      width: 80%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .jelly-link:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--brown);
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px 10px;
+      background: #fff4f7;
+      border-top: 2px dashed #e7b8c6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--brown-soft);
+    }
+
+    @media (max-width: 480px) {
+      .bento-grid, .link-stack {
+        grid-template-columns: 1fr;
+      }
+      .hero-box {
+        flex-direction: column;
+        text-align: center;
+      }
+      .tag-strip {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="window-wrap">
+    <!-- Top Glossy Header -->
+    <div class="top-bar">
+      <span>strawberry_milk.html</span>
+      <div class="bar-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- Glossy Tab Buttons -->
+    <nav class="nav-row" aria-label="Profile Tabs">
+      <button class="tab-btn active" data-tab="home">home</button>
+      <button class="tab-btn" data-tab="about">about</button>
+      <button class="tab-btn" data-tab="likes">likes</button>
+      <button class="tab-btn" data-tab="links">links</button>
+    </nav>
+
+    <div class="content-area">
+      <!-- TAB 1: HOME -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero-box">
+          <!-- Replace ICON text with <img src="your-image.png" alt="avatar"> -->
+          <div class="avatar-frame">ICON<br>76x76</div>
+          <div class="hero-info">
+            <h1>display name</h1>
+            <div class="tag-strip">
+              <span class="mini-pill">pronouns</span>
+              <span class="mini-pill">timezone</span>
+              <span class="mini-pill">status: online</span>
+            </div>
+            <p>Short intro blurb goes right here. Keep it clean, cute, and easy to read at a glance.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="info-card">
+            <div class="card-title">current mood</div>
+            <p>Listening to music, sketching layouts, and drinking something sweet.</p>
+          </div>
+          <div class="info-card">
+            <div class="card-title">quick note</div>
+            <ul>
+              <li>DMs open for mutuals</li>
+              <li>Check links tab for socials</li>
+              <li>Mobile + desktop friendly</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ABOUT -->
+      <section class="tab-panel" id="tab-about">
+        <div class="info-card">
+          <div class="card-title">profile info</div>
+          <table class="mini-table">
+            <tr><td>name</td><td>Your Name / Alias</td></tr>
+            <tr><td>focus</td><td>Art, web design, or personal blog</td></tr>
+            <tr><td>dni</td><td>Standard basic criteria</td></tr>
+            <tr><td>extra</td><td>Add any extra note or mini bio here</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIKES -->
+      <section class="tab-panel" id="tab-likes">
+        <div class="bento-grid">
+          <div class="info-card">
+            <div class="card-title">favorites</div>
+            <ul>
+              <li>Strawberry milk & desserts</li>
+              <li>Glossy Y2K / retro UI</li>
+              <li>Character design & playlists</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div class="card-title">media & aesthetics</div>
+            <ul>
+              <li>Favorite game / show #1</li>
+              <li>Favorite album / artist #2</li>
+              <li>Polka dots & cream palettes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LINKS -->
+      <section class="tab-panel" id="tab-links">
+        <div class="info-card" style="margin-bottom: 10px;">
+          <div class="card-title">where to find me</div>
+          <div class="link-stack">
+            <a class="jelly-link" href="#" target="_blank" rel="noopener">instagram</a>
+            <a class="jelly-link" href="#" target="_blank" rel="noopener">x / twitter</a>
+            <a class="jelly-link" href="#" target="_blank" rel="noopener">toyhouse</a>
+            <a class="jelly-link" href="#" target="_blank" rel="noopener">spotify</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-bar">
+      <span>est. 2026</span>
+      <span>template by zxo</span>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
