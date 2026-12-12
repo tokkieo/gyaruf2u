@@ -29,13 +29,6 @@
 
 ---
 
-## ✧ Creator Rules & Heads-Up (ง •̀_•́)ง ♡
-
-* **Free to use (F2U):** Customize colors, text, images, and toggle options however you like for personal or character pages.
-* **Credit & watermark:** Please keep the `♡ f2u by zxo` credit in the template—do not re-upload or sell the raw template as your own.
-* **Image paths matter:** Case-sensitive hosts (like GitHub Pages) require exact matching capitalization and file extensions (`.jpg`, `.png`, `.gif`) in `image/...`.
-
----
 
 ## ♪ Template Layout Standard (For Future `zxo` Releases)
 
