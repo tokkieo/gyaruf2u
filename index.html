@@ -29,7 +29,7 @@
     cursor: var(--cursor-default);
   }
 
-  a, button, .nav-tab, .social-btn, .bubble, .gal-item, .sfx-toggle, .enter-btn, .mini-square, .blinkie-box, .like-pill {
+  a, button, .nav-tab, .social-btn, .bubble, .gal-item, .sfx-toggle, .enter-btn, .mini-square, .blinkie-box, .like-pill, .ribbon-header, .stack-pill {
     cursor: var(--cursor-pointer);
   }
 
@@ -73,7 +73,6 @@
     100% { background-position: 34px 34px, -38px 80px, 81px 87px, 56px 0, 0 0; }
   }
 
-  /* BIG FLOATING STAR SPARKLES ACROSS THE SCREEN */
   .bg-stars {
     position: fixed;
     inset: 0;
@@ -343,7 +342,7 @@
     border: 2px solid #fff;
   }
 
-  /* SLIMMER, SLEEKER HEADER BANNER SO CONTENT HAS MORE BREATHING ROOM */
+  /* SLIMMER HEADER BANNER */
   .leopard-banner {
     position: relative;
     padding: 13px 16px;
@@ -441,6 +440,53 @@
     text-shadow: 0 1px 3px var(--espresso);
   }
 
+  /* STACKED TOGGLE PILLS RIGHT UNDER THE BANNER */
+  .stacked-pills-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 7px 12px;
+    background: linear-gradient(90deg, #ffe8f1 0%, #ffd6e6 50%, #ffe8f1 100%);
+    border-bottom: 1.5px solid #f7b2cd;
+  }
+
+  .stack-pill {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #ffc7de 52%, #ff8fb8 100%);
+    color: var(--plum);
+    border: 1.5px solid #fff;
+    outline: 1px solid #d93b78;
+    border-radius: 99px;
+    padding: 3px 11px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 0 #d93b78, 0 3px 7px rgba(244, 93, 150, 0.25);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .stack-pill::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 14%;
+    right: 14%;
+    height: 45%;
+    border-radius: 99px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .stack-pill:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .stack-pill:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
   /* PEARL DIVIDER */
   .pearl-divider {
     height: 10px;
@@ -497,7 +543,7 @@
 
   /* VIEWPORT */
   .content-viewport {
-    height: 375px;
+    height: 365px;
     overflow-y: auto;
     padding: 12px;
     background: linear-gradient(180deg, #fff5f9 0%, #ffe6f0 100%);
@@ -536,26 +582,54 @@
     margin-bottom: 0;
   }
 
-  /* PINK / HOT PINK / WHITE FLOWING HEADERS */
+  /* GLOSSY RAISED 3D TITLE HEADERS */
   .ribbon-header {
-    background: linear-gradient(90deg, #c92a76, #ff6fa5, #ffd6e6, #ff6fa5, #c92a76);
-    background-size: 240% 100%;
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(168, 25, 92, 0.18) 100%),
+      linear-gradient(90deg, #c92a76, #ff6fa5, #ff9ec4, #ff6fa5, #c92a76);
+    background-size: 100% 100%, 240% 100%;
     color: #fff;
     font-family: 'Pacifico', cursive;
     font-size: 15px;
-    padding: 5px 12px;
+    padding: 5px 14px;
     border-radius: 99px;
     text-align: center;
     margin-bottom: 9px;
-    text-shadow: 0 1px 3px rgba(122, 40, 84, 0.8), 0 0 6px rgba(255, 255, 255, 0.5);
-    border: 1.5px dashed #fff;
-    box-shadow: 0 2px 8px rgba(244, 93, 150, 0.25);
+    text-shadow: 0 1px 2px rgba(102, 18, 62, 0.85), 0 0 8px rgba(255, 255, 255, 0.55);
+    border: 2px solid #fff;
+    box-shadow:
+      0 3px 0 #b8256a,
+      0 6px 14px rgba(217, 59, 120, 0.36),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
     animation: shimmerRibbon 4.5s ease infinite;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .ribbon-header::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 10%;
+    right: 10%;
+    height: 42%;
+    border-radius: 99px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.05));
+    pointer-events: none;
+  }
+
+  .ribbon-header:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 4px 0 #b8256a,
+      0 8px 18px rgba(244, 93, 150, 0.48),
+      inset 0 1px 3px rgba(255, 255, 255, 0.95);
   }
 
   @keyframes shimmerRibbon {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%, 100% { background-position: 0% 0%, 0% 50%; }
+    50% { background-position: 0% 0%, 100% 50%; }
   }
 
   .hl {
@@ -583,7 +657,7 @@
     color: var(--text-main);
   }
 
-  /* HOME TAB: TOP SPLIT + FULL-WIDTH 4-SQUARE BOTTOM ROW */
+  /* HOME TAB */
   .home-split {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -625,7 +699,7 @@
 
   .feature-photo {
     width: 100%;
-    height: 135px;
+    height: 132px;
     background: #ffeaf2;
     border: 2px solid var(--hot-pink);
     border-radius: 11px;
@@ -640,15 +714,19 @@
   }
 
   .tag-badge {
+    position: relative;
+    overflow: hidden;
     display: inline-block;
-    background: linear-gradient(90deg, #d93b78, #ff6fa5);
+    background: linear-gradient(180deg, #ff9ec4 0%, #d93b78 100%);
     color: #fff;
     font-size: 11px;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 99px;
     margin-right: 5px;
-    border: 1px solid #fff;
+    border: 1.5px solid #fff;
+    box-shadow: 0 2px 0 #a8195c, 0 3px 7px rgba(217, 59, 120, 0.3);
+    text-shadow: 0 1px 1px rgba(102, 18, 62, 0.7);
   }
 
   /* ABOUT TAB */
@@ -923,7 +1001,7 @@
     <span class="star-flare" style="bottom: 9%; right: 11%; font-size: 30px; animation-delay: 1.8s;">✧</span>
   </div>
 
-  <!-- LOADING SCREEN: STRIPES & SPARKLES OUTSIDE, BLURRED CAROUSEL INSIDE BOX -->
+  <!-- LOADING SCREEN -->
   <div id="loader-screen">
     <div class="loader-box">
       <div class="loader-box-carousel" id="loader-carousel">
@@ -974,6 +1052,13 @@
         </div>
       </div>
 
+      <!-- CLICKABLE TOGGLE PILLS RIGHT UNDER THE BANNER -->
+      <div class="stacked-pills-bar">
+        <button type="button" class="stack-pill" id="pill-status" onmouseenter="playPop()" onclick="cyclePill('status')">status: online ♡</button>
+        <button type="button" class="stack-pill" id="pill-dms" onmouseenter="playPop()" onclick="cyclePill('dms')">dms: ask first</button>
+        <button type="button" class="stack-pill" id="pill-obsession" onmouseenter="playPop()" onclick="cyclePill('obsession')">obsession: hime gyaru</button>
+      </div>
+
       <div class="pearl-divider"></div>
 
       <!-- NAVIGATION TABS -->
@@ -989,12 +1074,12 @@
       <!-- COMPACT VIEWPORT -->
       <div class="content-viewport">
 
-        <!-- 1. HOME TAB WITH FULL-WIDTH 4-SQUARE BOTTOM ROW -->
+        <!-- 1. HOME TAB -->
         <div id="home" class="tab-view active">
           <div class="home-split">
             <div class="gyaru-panel" style="margin-bottom:0;">
-              <div class="ribbon-header">♡ Welcome ٩(ˊᗜˋ*)و ✧</div>
-              <div class="scroll-area" style="height: 158px;">
+              <div class="ribbon-header" onmouseenter="playPop()">♡ Welcome ٩(ˊᗜˋ*)و ✧</div>
+              <div class="scroll-area" style="height: 150px;">
                 <span class="hl">add intro title here!</span><br>
                 Add your <span class="hl-hot">welcome message</span>, bio, or site rules right here. Feel free to customize everything however you want~
                 <br><br>
@@ -1007,8 +1092,8 @@
               <div class="feature-photo" onmouseenter="playSparkle()" onclick="playChime()">
                 <img src="image/173379ccbe4a869843c58be78aa9eb3f.jpg" alt="featured gyaru">
               </div>
-              <div class="scroll-area" style="height: 58px;">
-                <span class="tag-badge">✦ mood</span> <span class="hl">Add a cute caption</span> or mood update here! (๑•́ ₃ •̀๑)
+              <div class="scroll-area" style="height: 56px;">
+                <span class="tag-badge">✦ mood status</span> <span class="hl">Add a cute caption</span> or mood update here! (๑•́ ₃ •̀๑)
               </div>
             </div>
           </div>
@@ -1025,7 +1110,7 @@
         <div id="about" class="tab-view">
           <div class="about-top-grid">
             <div class="gyaru-panel" style="margin-bottom:0;">
-              <div class="ribbon-header">♔ Profile Info (っ´ω`c)♡</div>
+              <div class="ribbon-header" onmouseenter="playPop()">♔ Profile Info (っ´ω`c)♡</div>
               <table class="stats-table">
                 <tr><td>name</td><td><span class="hl">add name here</span></td></tr>
                 <tr><td>pronouns</td><td>add pronouns</td></tr>
@@ -1036,7 +1121,7 @@
             </div>
 
             <div class="gyaru-panel" style="margin-bottom:0;">
-              <div class="ribbon-header">♡ Likes / Dislikes ✧</div>
+              <div class="ribbon-header" onmouseenter="playPop()">♡ Likes / Dislikes ✧</div>
               <div class="bubble-pool">
                 <span class="bubble rose" onmouseenter="playPop()" onclick="playChime()">#add like 1</span>
                 <span class="bubble" onmouseenter="playPop()" onclick="playChime()">#hime gyaru</span>
@@ -1050,7 +1135,7 @@
           </div>
 
           <div class="gyaru-panel">
-            <div class="ribbon-header">✿ Interests & Fandoms ٩(ര̀ᴗര́)ᵇʸᵉ</div>
+            <div class="ribbon-header" onmouseenter="playPop()">✿ Interests & Fandoms ٩(ര̀ᴗര́)ᵇʸᵉ</div>
             <div class="bubble-pool" style="max-height: 70px;">
               <span class="bubble rose" onmouseenter="playPop()" onclick="playChime()">#add fandom 1</span>
               <span class="bubble" onmouseenter="playPop()" onclick="playChime()">#add interest 2</span>
@@ -1074,7 +1159,7 @@
         <!-- 3. GALLERY TAB -->
         <div id="gallery" class="tab-view">
           <div class="gyaru-panel">
-            <div class="ribbon-header">♔ Art & Deco Gallery (ง •̀_•́)ง✧</div>
+            <div class="ribbon-header" onmouseenter="playPop()">♔ Art & Deco Gallery (ง •̀_•́)ง✧</div>
             <div class="gallery-bento">
               <div class="gal-item wide" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/479a858ef40610b7e02170b3e454c06a.jpg" alt="gallery banner"></div>
               <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/678424f2a35e07294748af02f425b066.jpg" alt="gallery 1"></div>
@@ -1085,9 +1170,9 @@
           </div>
         </div>
 
-        <!-- 4. BLOG EASTER-EGG TAB (PRE-FILLED FOR FUN) -->
+        <!-- 4. BLOG EASTER-EGG TAB -->
         <div id="blog" class="tab-view">
-          <div class="ribbon-header">✎ Blog Feed („• ᴗ •„)✧</div>
+          <div class="ribbon-header" onmouseenter="playPop()">✎ Blog Feed („• ᴗ •„)✧</div>
           <div class="blog-feed">
 
             <div class="blog-post">
@@ -1248,6 +1333,40 @@
       osc.start(start);
       osc.stop(start + 0.15);
     });
+  }
+
+  const pillOptions = {
+    status: [
+      'status: online ♡',
+      'status: lurking',
+      'status: sleepy',
+      'status: busy ✦'
+    ],
+    dms: [
+      'dms: ask first',
+      'dms: open',
+      'dms: mutuals only',
+      'dms: closed'
+    ],
+    obsession: [
+      'obsession: hime gyaru',
+      'obsession: glitter & bows',
+      'obsession: iced lattes',
+      'obsession: late night coding'
+    ]
+  };
+
+  const pillIndex = {
+    status: 0,
+    dms: 0,
+    obsession: 0
+  };
+
+  function cyclePill(key) {
+    playChime();
+    const list = pillOptions[key];
+    pillIndex[key] = (pillIndex[key] + 1) % list.length;
+    document.getElementById('pill-' + key).textContent = list[pillIndex[key]];
   }
 
   const slides = document.querySelectorAll('.loader-slide');
