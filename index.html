@@ -86,7 +86,7 @@
     100% { opacity: 0; transform: translate(-50%, 22px) scale(0.2) rotate(190deg); }
   }
 
-  /* LOADING SCREEN */
+  /* LOADING SCREEN WITH BLURRED GYARU IMAGE CAROUSEL */
   #loader-screen {
     position: fixed;
     inset: 0;
@@ -95,12 +95,8 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background-color: #3b232a;
-    background-image:
-      radial-gradient(ellipse 10px 7px at 20% 30%, #f45d96 45%, #241318 48%, #241318 68%, transparent 72%),
-      radial-gradient(ellipse 12px 8px at 70% 25%, #ff8fb8 45%, #241318 48%, #241318 68%, transparent 72%),
-      radial-gradient(ellipse 9px 11px at 45% 75%, #f45d96 45%, #241318 48%, #241318 68%, transparent 72%);
-    background-size: 72px 58px;
+    background-color: #2b181e;
+    overflow: hidden;
     transition: opacity 0.45s ease, transform 0.45s ease;
   }
 
@@ -110,10 +106,42 @@
     pointer-events: none;
   }
 
+  .loader-carousel {
+    position: absolute;
+    inset: -24px;
+    z-index: 0;
+  }
+
+  .loader-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px) brightness(0.72) saturate(1.25);
+    transform: scale(1.08);
+    opacity: 0;
+    transition: opacity 1.1s ease-in-out;
+  }
+
+  .loader-slide.active {
+    opacity: 1;
+  }
+
+  .loader-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at center, rgba(255, 143, 184, 0.25) 0%, rgba(36, 19, 24, 0.72) 100%);
+    pointer-events: none;
+  }
+
   .loader-box {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 350px;
-    background: var(--cream);
+    background: rgba(255, 249, 251, 0.94);
+    backdrop-filter: blur(6px);
     border: 4px solid #fff;
     outline: 3px dashed var(--hot-pink);
     border-radius: 24px;
@@ -233,7 +261,7 @@
     50% { transform: translateY(-4px); }
   }
 
-  /* TOP CREDIT BAR ONLY (no extra bottom footer clutter) */
+  /* TOP CREDIT BAR ONLY */
   .top-strip {
     position: relative;
     z-index: 25;
@@ -638,10 +666,10 @@
     transform: translateY(-2px);
   }
 
-  /* GALLERY TAB (UNCHANGED) */
+  /* GALLERY TAB (5 EVEN NON-OVERLAPPING PHOTOS, EASY TO EXPAND) */
   .gallery-bento {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 
@@ -661,7 +689,7 @@
   }
 
   .gal-item:hover {
-    transform: scale(1.05) rotate(-1.5deg);
+    transform: scale(1.03) rotate(-1deg);
     box-shadow: 0 5px 12px rgba(244, 93, 150, 0.28);
     z-index: 2;
   }
@@ -669,10 +697,10 @@
   .gal-item.wide {
     grid-column: span 2;
     aspect-ratio: auto;
-    height: 120px;
+    height: 125px;
   }
 
-  /* FAKE SOCIAL BLOG TAB (4 IMAGES + WATERMARK + SILLY COMMENT) */
+  /* FAKE SOCIAL BLOG TAB (4 UNIQUE IMAGES + WATERMARK + CLEAN COMMENT) */
   .blog-feed {
     display: flex;
     flex-direction: column;
@@ -708,7 +736,7 @@
 
   .blog-img-box {
     width: 100%;
-    height: 155px;
+    height: 165px;
     border-radius: 10px;
     overflow: hidden;
     border: 1.5px solid #ffc2da;
@@ -755,7 +783,7 @@
     color: var(--berry);
   }
 
-  /* BOTTOM BLINKIES ONLY (NO EXTRA FOOTER TEXT) */
+  /* BOTTOM BLINKIES ONLY (BROKEN FIRST BLINKIE REMOVED) */
   .bottom-deck {
     background: var(--espresso);
     padding: 9px 11px;
@@ -767,6 +795,7 @@
     overflow-x: auto;
     padding-bottom: 2px;
     align-items: center;
+    justify-content: center;
   }
 
   .blinkie-box {
@@ -811,8 +840,16 @@
 </head>
 <body>
 
-  <!-- LOADING SCREEN -->
+  <!-- LOADING SCREEN WITH BLURRED GYARU IMAGE CAROUSEL -->
   <div id="loader-screen">
+    <div class="loader-carousel" id="loader-carousel">
+      <div class="loader-slide active" style="background-image: url('image/765742015e398fd965d04b63ca98d9ce.jpg');"></div>
+      <div class="loader-slide" style="background-image: url('image/173379ccbe4a869843c58be78aa9eb3f.jpg');"></div>
+      <div class="loader-slide" style="background-image: url('image/479a858ef40610b7e02170b3e454c06a.jpg');"></div>
+      <div class="loader-slide" style="background-image: url('image/1697e87ae145b3278759821a0ad0911f.jpg');"></div>
+      <div class="loader-slide" style="background-image: url('image/678424f2a35e07294748af02f425b066.jpg');"></div>
+    </div>
+    <div class="loader-tint"></div>
     <div class="loader-box">
       <div class="loader-crown">♔</div>
       <div class="loader-title">Princess Profile</div>
@@ -945,25 +982,21 @@
           </div>
         </div>
 
-        <!-- 3. GALLERY TAB (UNCHANGED) -->
+        <!-- 3. GALLERY TAB (4 BLOG IMAGES REMOVED SO IT'S EVEN & NON-REPEATING) -->
         <div id="gallery" class="tab-view">
           <div class="gyaru-panel">
             <div class="ribbon-header">♔ Art & Deco Gallery (ง •̀_•́)ง✧</div>
             <div class="gallery-bento">
               <div class="gal-item wide" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/479a858ef40610b7e02170b3e454c06a.jpg" alt="gallery banner"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/1697e87ae145b3278759821a0ad0911f.jpg" alt="gallery 1"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/2d22c1bc0f77130da4f03083d0321352.jpg" alt="gallery 2"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/31a4ff4b31efe9238be8b8c514b4e8fa.jpg" alt="gallery 3"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/40aa94fc1aa6446d2c2d55065389900f.jpg" alt="gallery 4"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/678424f2a35e07294748af02f425b066.jpg" alt="gallery 5"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/99818f8e5e59c1ebfa69e75855b42076.jpg" alt="gallery 6"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/c09aa475858eec35e8821326aa243ba1.jpg" alt="gallery 7"></div>
-              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/cd1a55cb07a5b5cfe3f1f211a90e6e63.jpg" alt="gallery 8"></div>
+              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/678424f2a35e07294748af02f425b066.jpg" alt="gallery 1"></div>
+              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/99818f8e5e59c1ebfa69e75855b42076.jpg" alt="gallery 2"></div>
+              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/c09aa475858eec35e8821326aa243ba1.jpg" alt="gallery 3"></div>
+              <div class="gal-item" onmouseenter="playSparkle()" onclick="playChime()"><img src="image/cd1a55cb07a5b5cfe3f1f211a90e6e63.jpg" alt="gallery 4"></div>
             </div>
           </div>
         </div>
 
-        <!-- 4. FAKE BLOG TAB (4 IMAGES + WATERMARK + SILLY COMMENT) -->
+        <!-- 4. FAKE SOCIAL BLOG TAB (4 UNIQUE IMAGES + WATERMARK + EMOJI-FREE COMMENT) -->
         <div id="blog" class="tab-view">
           <div class="ribbon-header">✎ Fake Blog Feed („• ᴗ •„)✧</div>
           <div class="blog-feed">
@@ -977,10 +1010,10 @@
               <div class="blog-caption">[ add fake blog post caption here! ]</div>
               <div class="blog-actions">
                 <span class="like-pill" onclick="playPop()">♡ 428 likes</span>
-                <span>💬 2 comments</span>
+                <span>2 comments</span>
               </div>
               <div class="fake-comment">
-                <strong>@zxo:</strong> i hate the color pink stop posting 🙄💅
+                <strong>@zxo:</strong> i hate the color pink stop posting
               </div>
             </div>
 
@@ -993,10 +1026,10 @@
               <div class="blog-caption">[ add fake blog post caption here! ]</div>
               <div class="blog-actions">
                 <span class="like-pill" onclick="playPop()">♡ 619 likes</span>
-                <span>💬 1 comment</span>
+                <span>1 comment</span>
               </div>
               <div class="fake-comment">
-                <strong>@some_fan:</strong> [ add another fake comment here ♡ ]
+                <strong>@some_fan:</strong> [ add another fake comment here ]
               </div>
             </div>
 
@@ -1009,10 +1042,10 @@
               <div class="blog-caption">[ add fake blog post caption here! ]</div>
               <div class="blog-actions">
                 <span class="like-pill" onclick="playPop()">♡ 902 likes</span>
-                <span>💬 1 comment</span>
+                <span>1 comment</span>
               </div>
               <div class="fake-comment">
-                <strong>@bestie:</strong> [ add fake comment here („• ᴗ •„) ]
+                <strong>@bestie:</strong> [ add fake comment here ]
               </div>
             </div>
 
@@ -1025,10 +1058,10 @@
               <div class="blog-caption">[ add fake blog post caption here! ]</div>
               <div class="blog-actions">
                 <span class="like-pill" onclick="playPop()">♡ 1.2k likes</span>
-                <span>💬 1 comment</span>
+                <span>1 comment</span>
               </div>
               <div class="fake-comment">
-                <strong>@random_lurker:</strong> [ add fake comment here ✧ ]
+                <strong>@random_lurker:</strong> [ add fake comment here ]
               </div>
             </div>
 
@@ -1039,15 +1072,14 @@
 
       <div class="pearl-divider"></div>
 
-      <!-- BOTTOM BLINKIES ONLY -->
+      <!-- BOTTOM BLINKIES (BROKEN FIRST ONE REMOVED) -->
       <div class="bottom-deck">
         <div class="blinkie-track">
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/Vhn79f.gif" alt="blinkie 1"></div>
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/tumblr_fef73f6e41bd21177a19e52d98418cf9_e58fe815_250.gif" alt="blinkie 2"></div>
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/tumblr_21afcd4075f93a3c5a535e8020cf1b8f_9199f09e_250.gif" alt="blinkie 3"></div>
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/qqjrsr.gif" alt="blinkie 4"></div>
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/mdreh9.gif" alt="blinkie 5"></div>
-          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/ggm943.gif" alt="blinkie 6"></div>
+          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/tumblr_fef73f6e41bd21177a19e52d98418cf9_e58fe815_250.gif" alt="blinkie 1"></div>
+          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/tumblr_21afcd4075f93a3c5a535e8020cf1b8f_9199f09e_250.gif" alt="blinkie 2"></div>
+          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/qqjrsr.gif" alt="blinkie 3"></div>
+          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/mdreh9.gif" alt="blinkie 4"></div>
+          <div class="blinkie-box" onmouseenter="playPop()" onclick="playSparkle()"><img src="image/ggm943.gif" alt="blinkie 5"></div>
         </div>
       </div>
     </div>
@@ -1126,6 +1158,15 @@
     });
   }
 
+  /* BLURRED GYARU CAROUSEL ON LOADING SCREEN */
+  const slides = document.querySelectorAll('.loader-slide');
+  let slideIdx = 0;
+  const carouselTimer = setInterval(() => {
+    slides[slideIdx].classList.remove('active');
+    slideIdx = (slideIdx + 1) % slides.length;
+    slides[slideIdx].classList.add('active');
+  }, 1600);
+
   let loadPct = 0;
   const fillEl = document.getElementById('progress-fill');
   const statusEl = document.getElementById('loader-status');
@@ -1148,6 +1189,7 @@
   function enterSite() {
     initAudio();
     playSparkle();
+    clearInterval(carouselTimer);
     document.getElementById('loader-screen').classList.add('hidden');
   }
 
