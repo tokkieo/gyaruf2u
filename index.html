@@ -1,461 +1,1244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>polka glossy — template by zxo</title>
-  <style>
-    :root {
-      --cream: #fff9f5;
-      --cream-box: #fffdfb;
-      --dot-pink: #f8c6d4;
-      --pink-soft: #ffe3ec;
-      --pink-mid: #ff94b4;
-      --pink-deep: #e36289;
-      --brown: #6e4538;
-      --brown-soft: #966859;
-      --shadow-tint: rgba(110, 69, 56, 0.14);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>f2u hime gyaru carrd template ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #3b232a;
+    --dark-lace: #241318;
+    --hot-pink: #f45d96;
+    --mid-pink: #ff8fb8;
+    --baby-pink: #ffd6e6;
+    --cream: #fff9fb;
+    --gold: #d4a359;
+    --text-main: #4a2c35;
+    --text-soft: #8c5868;
+    /* Custom SVG Heart Cursor */
+    --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23ff6fa5' stroke='%23ffffff' stroke-width='2' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>") 12 12, auto;
+    --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'><path fill='%23ffd166' stroke='%233b232a' stroke-width='1.8' d='M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z'/></svg>") 13 13, pointer;
+  }
 
-    * {
-      box-sizing: border-box;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: var(--cursor-default);
+  }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-      color: var(--brown);
-      background-color: var(--cream);
-      background-image:
-        radial-gradient(var(--dot-pink) 24%, transparent 25%),
-        radial-gradient(var(--dot-pink) 24%, transparent 25%);
-      background-position: 0 0, 18px 18px;
-      background-size: 36px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 14px;
-    }
+  a, button, .nav-tab, .social-btn, .bubble, .gal-item, .sfx-toggle, .enter-btn {
+    cursor: var(--cursor-pointer);
+  }
 
-    /* Main Compact Window */
-    .window-wrap {
-      width: min(540px, 100%);
-      background: var(--cream-box);
-      border: 3px solid var(--brown);
-      border-radius: 24px;
-      box-shadow: 0 8px 0 var(--shadow-tint), inset 0 3px 8px #ffffff;
-      overflow: hidden;
-    }
+  /* Custom Gyaru Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffe3ee;
+    border-radius: 6px;
+    border: 1px solid #f7b2cd;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff7eb0, #d9437e);
+    border-radius: 6px;
+  }
 
-    /* Glossy Browser / Window Top Bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 14px;
-      background: linear-gradient(180deg, #ffbfd2 0%, #ff9ab8 55%, #f47ea2 100%);
-      border-bottom: 3px solid var(--brown);
-      box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.75);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.4px;
-    }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    background-color: #2b181e;
+    background-image: 
+      repeating-linear-gradient(90deg, rgba(255, 143, 184, 0.08) 0px, rgba(255, 143, 184, 0.08) 14px, transparent 14px, transparent 28px),
+      radial-gradient(circle at 50% 50%, #4d2934 0%, #1f1015 100%);
+    animation: bgShift 14s linear infinite;
+  }
 
-    .bar-dots {
-      display: flex;
-      gap: 6px;
-    }
+  @keyframes bgShift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 56px 0, 0 0; }
+  }
 
-    .bar-dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #fff9f5;
-      border: 2px solid var(--brown);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
-    }
+  /* CURSOR SPARKLE PARTICLES */
+  .sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    user-select: none;
+    animation: sparkleFade 0.75s ease-out forwards;
+  }
 
-    /* Navigation Tabs (Glossy Jelly Pills) */
-    .nav-row {
-      display: flex;
-      gap: 8px;
-      padding: 12px 16px 0;
-      flex-wrap: wrap;
-    }
+  @keyframes sparkleFade {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, 16px) scale(0.3) rotate(140deg); }
+  }
 
-    .tab-btn {
-      position: relative;
-      flex: 1;
-      min-width: 85px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.82rem;
-      color: var(--brown);
-      background: linear-gradient(180deg, #ffffff 0%, #ffedf3 100%);
-      border: 2.5px solid var(--brown);
-      border-radius: 999px;
-      padding: 7px 12px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 var(--brown), inset 0 2px 3px #ffffff;
-      transition: transform 0.08s ease;
-    }
+  /* =========================================
+     DECO LOADING SCREEN OVERLAY
+     ========================================= */
+  #loader-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: #3b232a;
+    background-image:
+      radial-gradient(ellipse 10px 7px at 20% 30%, #f45d96 45%, #241318 48%, #241318 68%, transparent 72%),
+      radial-gradient(ellipse 12px 8px at 70% 25%, #ff8fb8 45%, #241318 48%, #241318 68%, transparent 72%),
+      radial-gradient(ellipse 9px 11px at 45% 75%, #f45d96 45%, #241318 48%, #241318 68%, transparent 72%);
+    background-size: 72px 58px;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
 
-    .tab-btn::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 14%;
-      width: 72%;
-      height: 36%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
-      pointer-events: none;
-    }
+  #loader-screen.hidden {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
 
-    .tab-btn.active {
-      color: #fff;
-      background: linear-gradient(180deg, #ffb0c8 0%, var(--pink-mid) 55%, var(--pink-deep) 100%);
-    }
+  .loader-box {
+    width: 100%;
+    max-width: 340px;
+    background: var(--cream);
+    border: 4px solid #fff;
+    outline: 3px dashed var(--hot-pink);
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    animation: floatCard 3s ease-in-out infinite;
+  }
 
-    .tab-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--brown);
-    }
+  .loader-crown {
+    font-size: 38px;
+    display: inline-block;
+    animation: crownBounce 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 3px 6px rgba(244, 93, 150, 0.45));
+  }
 
-    /* Inner Content Area */
-    .content-area {
-      padding: 16px;
-    }
+  @keyframes crownBounce {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    50% { transform: translateY(-7px) rotate(6deg) scale(1.12); }
+  }
 
-    .tab-panel {
-      display: none;
-      animation: fadeSlide 0.18s ease;
-    }
+  .loader-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--hot-pink);
+    text-shadow: 1px 1px 0 var(--espresso);
+    margin: 6px 0 4px;
+  }
 
-    .tab-panel.active {
-      display: block;
-    }
+  .loader-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+  }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  .progress-track {
+    width: 100%;
+    height: 16px;
+    background: #ffe0ec;
+    border: 2px solid var(--espresso);
+    border-radius: 99px;
+    overflow: hidden;
+    padding: 2px;
+    margin-bottom: 14px;
+  }
 
-    /* Profile Header Card */
-    .hero-box {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      background: #fff6f9;
-      border: 2.5px solid var(--brown);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: repeating-linear-gradient(
+      45deg,
+      #ff7eb0,
+      #ff7eb0 8px,
+      #f45d96 8px,
+      #f45d96 16px
+    );
+    transition: width 0.15s ease;
+  }
 
-    .avatar-frame {
-      width: 76px;
-      height: 76px;
-      flex-shrink: 0;
-      border-radius: 18px;
-      border: 2.5px solid var(--brown);
-      background: linear-gradient(135deg, #ffd6e3, #fff6ea);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--brown-soft);
-      text-align: center;
-      box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.9);
-      overflow: hidden;
-    }
+  .enter-btn {
+    display: none;
+    background: linear-gradient(180deg, #ff8fb8 0%, #e03e7c 100%);
+    color: #fff;
+    border: 2px solid #fff;
+    outline: 2px solid var(--espresso);
+    border-radius: 99px;
+    padding: 8px 22px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 0 var(--espresso);
+    animation: pulseBtn 1.3s infinite;
+  }
 
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+  .enter-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--espresso);
+  }
 
-    .hero-info h1 {
-      margin: 0 0 3px;
-      font-size: 1.25rem;
-      color: var(--pink-deep);
-    }
+  @keyframes pulseBtn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
 
-    .tag-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
+  /* =========================================
+     OUTER LAYERED FRAME
+     ========================================= */
+  .outer-shell {
+    width: 100%;
+    max-width: 540px;
+    background: var(--espresso);
+    border: 3px solid #f7a6c4;
+    border-radius: 22px;
+    padding: 8px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 0 4px var(--dark-lace);
+    animation: floatCard 5s ease-in-out infinite;
+  }
 
-    .mini-pill {
-      background: #fff;
-      border: 1.5px solid var(--brown);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
 
-    .hero-info p {
-      margin: 0;
-      font-size: 0.83rem;
-      line-height: 1.4;
-    }
+  .top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 10px 7px;
+    color: #ffd6e6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
 
-    /* Two-Column Bento Strip */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+  .sfx-toggle {
+    background: #52303a;
+    border: 1px solid #ff8fb8;
+    color: #fff;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 99px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
 
-    .info-card {
-      background: #fff;
-      border: 2.5px solid var(--brown);
-      border-radius: 16px;
-      padding: 10px 12px;
-    }
+  .sfx-toggle:hover {
+    background: var(--hot-pink);
+    transform: scale(1.06);
+  }
 
-    .card-title {
-      display: inline-block;
-      background: var(--pink-soft);
-      border: 1.5px solid var(--brown);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
+  .inner-card {
+    background: var(--cream);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #fff;
+  }
 
-    .info-card p, .info-card ul {
-      margin: 0;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      padding-left: 16px;
-    }
+  /* LEOPARD PRINT HEADER BANNER */
+  .leopard-banner {
+    position: relative;
+    padding: 16px 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #fff0f5;
+    background-image:
+      radial-gradient(ellipse 10px 7px at 20% 30%, #f45d96 45%, #5c333e 48%, #5c333e 68%, transparent 72%),
+      radial-gradient(ellipse 12px 8px at 70% 25%, #ff8fb8 45%, #5c333e 48%, #5c333e 68%, transparent 72%),
+      radial-gradient(ellipse 9px 11px at 45% 75%, #f45d96 45%, #5c333e 48%, #5c333e 68%, transparent 72%),
+      radial-gradient(ellipse 11px 7px at 85% 70%, #ffb3d1 45%, #5c333e 48%, #5c333e 68%, transparent 72%),
+      radial-gradient(ellipse 8px 9px at 10% 80%, #ff8fb8 45%, #5c333e 48%, #5c333e 68%, transparent 72%);
+    background-size: 68px 54px;
+    animation: leopardPan 18s linear infinite;
+  }
 
-    .info-card p {
-      padding-left: 0;
-    }
+  @keyframes leopardPan {
+    0% { background-position: 0 0; }
+    100% { background-position: 68px 54px; }
+  }
 
-    /* Compact Table */
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-    }
+  .leopard-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 240, 246, 0.32) 0%, rgba(244, 93, 150, 0.84) 100%);
+    pointer-events: none;
+  }
 
-    .mini-table td {
-      padding: 6px 8px;
-      border-bottom: 1.5px dashed #eec4d1;
-    }
+  .avatar-wrap {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
 
-    .mini-table tr:last-child td {
-      border-bottom: none;
-    }
+  .floating-crown {
+    position: absolute;
+    top: -11px;
+    right: -4px;
+    font-size: 20px;
+    z-index: 4;
+    animation: crownBounce 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 3px rgba(59, 35, 42, 0.5));
+  }
 
-    .mini-table td:first-child {
-      font-weight: 800;
-      color: var(--pink-deep);
-      width: 34%;
-    }
+  .avatar-frame {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 4px;
+    border: 3px dotted var(--hot-pink);
+    box-shadow: 0 0 0 3px #fff, 0 5px 12px rgba(59, 35, 42, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-soft);
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
 
-    /* Glossy Link Buttons */
-    .link-stack {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+  .avatar-wrap:hover .avatar-frame {
+    transform: scale(1.07) rotate(-4deg);
+  }
 
-    .jelly-link {
-      position: relative;
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.82rem;
-      color: var(--brown);
-      background: linear-gradient(180deg, #ffffff 0%, #ffe6ee 100%);
-      border: 2.5px solid var(--brown);
-      border-radius: 14px;
-      padding: 9px 10px;
-      box-shadow: 0 3px 0 var(--brown), inset 0 2px 3px #ffffff;
-      transition: transform 0.08s ease;
-    }
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
 
-    .jelly-link::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 10%;
-      width: 80%;
-      height: 36%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
-      pointer-events: none;
-    }
+  .banner-text {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 0;
+  }
 
-    .jelly-link:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--brown);
-    }
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 27px;
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--espresso), -1px -1px 0 var(--hot-pink), 0 3px 8px rgba(0,0,0,0.35);
+    line-height: 1.05;
+    margin-bottom: 5px;
+  }
 
-    /* Footer */
-    .footer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 16px 10px;
-      background: #fff4f7;
-      border-top: 2px dashed #e7b8c6;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--brown-soft);
-    }
+  .banner-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(59, 35, 42, 0.68);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid #ffd6e6;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
 
-    @media (max-width: 480px) {
-      .bento-grid, .link-stack {
-        grid-template-columns: 1fr;
-      }
-      .hero-box {
-        flex-direction: column;
-        text-align: center;
-      }
-      .tag-strip {
-        justify-content: center;
-      }
+  .banner-credit {
+    font-size: 10.5px;
+    color: #fff5f9;
+    font-weight: 600;
+    text-shadow: 0 1px 2px var(--espresso);
+  }
+
+  /* MOVING PEARL BEAD DIVIDER */
+  .pearl-divider {
+    height: 10px;
+    background-color: var(--espresso);
+    background-image: radial-gradient(circle, #ffffff 35%, #f7c6d9 52%, transparent 56%);
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+    border-top: 1px solid #ff9ec4;
+    border-bottom: 1px solid #ff9ec4;
+    animation: pearlSlide 3s linear infinite;
+  }
+
+  @keyframes pearlSlide {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 0; }
+  }
+
+  /* TAB BAR */
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    padding: 9px 12px;
+    background: #52303a;
+    background-image: radial-gradient(#6b3f4c 20%, transparent 20%);
+    background-size: 12px 12px;
+  }
+
+  .nav-tab {
+    background: linear-gradient(180deg, #fff5f9 0%, #ffc2da 100%);
+    border: 2px solid #fff;
+    outline: 1.5px solid var(--espresso);
+    border-radius: 99px;
+    padding: 6px 4px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--espresso);
+    box-shadow: 0 3px 0 var(--dark-lace);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+
+  .nav-tab:hover {
+    background: #fff;
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  .nav-tab.active {
+    background: linear-gradient(180deg, #ff7eb0 0%, #d93b78 100%);
+    color: #fff;
+    text-shadow: 0 1px 2px var(--espresso);
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--dark-lace);
+  }
+
+  /* COMPACT VIEWPORT BODY */
+  .content-viewport {
+    height: 325px;
+    overflow-y: auto;
+    padding: 12px;
+    background: linear-gradient(180deg, #fff5f9 0%, #ffe6f0 100%);
+  }
+
+  .tab-view {
+    display: none;
+  }
+
+  .tab-view.active {
+    display: block;
+    animation: bounceIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* REUSABLE PANEL & HEADER STYLES */
+  .gyaru-panel {
+    background: #fff;
+    border: 1.5px solid #f29ec0;
+    border-radius: 12px;
+    padding: 9px 11px;
+    box-shadow: 0 2px 6px rgba(92, 51, 62, 0.08);
+    margin-bottom: 10px;
+  }
+
+  .gyaru-panel:last-child {
+    margin-bottom: 0;
+  }
+
+  .ribbon-header {
+    background: linear-gradient(90deg, #ff8fb8, #f45d96, #ff8fb8);
+    background-size: 200% 100%;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    text-align: center;
+    margin-bottom: 7px;
+    text-shadow: 0 1px 2px rgba(59, 35, 42, 0.4);
+    border: 1px dashed #fff;
+    animation: shimmerRibbon 4s ease infinite;
+  }
+
+  @keyframes shimmerRibbon {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .scroll-area {
+    overflow-y: auto;
+    padding-right: 4px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  /* HOME TAB */
+  .home-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 10px;
+  }
+
+  .mini-deco-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .mini-square {
+    aspect-ratio: 1 / 1;
+    background: #ffeaf2;
+    border: 1px dashed var(--hot-pink);
+    border-radius: 8px;
+    font-size: 9px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mini-square:hover {
+    transform: scale(1.12) rotate(4deg);
+    border-style: solid;
+  }
+
+  .mini-square img, .feature-photo img, .gal-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature-photo {
+    width: 100%;
+    height: 135px;
+    background: #ffeaf2;
+    border: 2px solid #ffb3d1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-soft);
+    margin-bottom: 7px;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+
+  .feature-photo:hover {
+    transform: scale(1.02);
+  }
+
+  .tag-badge {
+    display: inline-block;
+    background: var(--hot-pink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+
+  /* ABOUT TAB */
+  .about-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 9px;
+  }
+
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .stats-table td {
+    padding: 3px 5px;
+    border-bottom: 1px dotted #f7b2cd;
+  }
+
+  .stats-table td:first-child {
+    font-weight: 700;
+    color: var(--hot-pink);
+    width: 42%;
+  }
+
+  .bubble-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: 92px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .bubble {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #fff0f6;
+    border: 1px solid #ff8fb8;
+    color: var(--espresso);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+
+  .bubble:hover {
+    transform: translateY(-2px) scale(1.07);
+    background: var(--hot-pink);
+    color: #fff;
+  }
+
+  .bubble.dark {
+    background: var(--espresso);
+    border-color: var(--hot-pink);
+    color: #ffd6e6;
+  }
+
+  .bubble.gold {
+    background: #fff8eb;
+    border-color: var(--gold);
+    color: #7d561c;
+  }
+
+  .socials-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .social-btn {
+    text-align: center;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--espresso);
+    background: linear-gradient(180deg, #fff 0%, #ffd6e6 100%);
+    border: 1px solid var(--hot-pink);
+    border-radius: 8px;
+    padding: 5px 4px;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+
+  .social-btn:hover {
+    background: var(--hot-pink);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* GALLERY TAB */
+  .gallery-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .gal-item {
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border: 1.5px dashed var(--hot-pink);
+    border-radius: 10px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--text-soft);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .gal-item:hover {
+    transform: scale(1.05) rotate(-1.5deg);
+    box-shadow: 0 5px 12px rgba(244, 93, 150, 0.28);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .gal-item.wide {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    height: 115px;
+  }
+
+  /* COMMS TAB */
+  .comms-split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 9px;
+  }
+
+  .price-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 7px;
+  }
+
+  .price-matrix th {
+    background: #ffe0ec;
+    color: var(--espresso);
+    font-weight: 700;
+    padding: 4px 2px;
+    border: 1px solid #f7b2cd;
+  }
+
+  .price-matrix td {
+    padding: 4px 2px;
+    border: 1px solid #f7b2cd;
+    background: #fff;
+  }
+
+  .price-matrix td:first-child {
+    font-weight: 700;
+    color: var(--hot-pink);
+    text-align: left;
+    padding-left: 5px;
+    background: #fff7fa;
+  }
+
+  .rule-list {
+    list-style: none;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .rule-list li {
+    margin-bottom: 3px;
+  }
+
+  /* BOTTOM BLINKIES & ANIMATED MUSIC BAR */
+  .bottom-deck {
+    background: var(--espresso);
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .blinkie-track {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .blinkie-box {
+    flex-shrink: 0;
+    width: 96px;
+    height: 24px;
+    background: #52303a;
+    border: 1px dashed #ff8fb8;
+    border-radius: 5px;
+    color: #ffd6e6;
+    font-size: 9.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+  }
+
+  .blinkie-box:hover {
+    transform: scale(1.06);
+  }
+
+  .blinkie-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .music-pill {
+    background: linear-gradient(90deg, #ff7eb0, #d93b78);
+    border: 1.5px solid #fff;
+    border-radius: 99px;
+    padding: 4px 10px;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+    flex-shrink: 0;
+  }
+
+  .eq-bars span {
+    width: 2.5px;
+    background: #fff;
+    border-radius: 2px;
+    animation: eqBounce 0.6s ease-in-out infinite alternate;
+  }
+
+  .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+  .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes eqBounce {
+    0% { height: 3px; }
+    100% { height: 11px; }
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marqueeScroll 9s linear infinite;
+  }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .credit-bar {
+    text-align: center;
+    font-size: 10px;
+    color: #f7b2cd;
+    padding-top: 6px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .home-split, .about-top-grid, .comms-split, .bottom-deck {
+      grid-template-columns: 1fr;
     }
-  </style>
+    .content-viewport {
+      height: 360px;
+    }
+  }
+</style>
 </head>
 <body>
 
-  <main class="window-wrap">
-    <!-- Top Glossy Header -->
-    <div class="top-bar">
-      <span>strawberry_milk.html</span>
-      <div class="bar-dots">
-        <span></span>
-        <span></span>
-        <span></span>
+  <!-- =========================================
+       1. DECO LOADING SCREEN
+       ========================================= -->
+  <div id="loader-screen">
+    <div class="loader-box">
+      <div class="loader-crown">♔</div>
+      <div class="loader-title">Loading Princess Profile...</div>
+      <div class="loader-sub" id="loader-status">polishing pearls & rhinestones (0%)</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <button class="enter-btn" id="enter-btn" onclick="enterSite()">♡ Tap to Enter ♡</button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       2. MAIN HIME GYARU CARD
+       ========================================= -->
+  <div class="outer-shell">
+    <div class="top-strip">
+      <span>♡ f2u template by zxo</span>
+      <button class="sfx-toggle" id="sfx-btn" onclick="toggleSfx()">♪ sfx: on</button>
+    </div>
+
+    <div class="inner-card">
+      <!-- LEOPARD HEADER -->
+      <div class="leopard-banner">
+        <div class="avatar-wrap" onmouseenter="playPop()">
+          <span class="floating-crown">♔</span>
+          <div class="avatar-frame">
+            <!-- Replace with <img src="YOUR_ICON_URL" alt="avatar"> -->
+            <span>add icon<br>here ♡</span>
+          </div>
+        </div>
+        <div class="banner-text">
+          <div class="main-title">Your Title Here ♡</div>
+          <div class="banner-sub">add pronouns • age • sign • mbti here</div>
+          <div class="banner-credit">✧ add short tagline or dni warning here ✧</div>
+        </div>
+      </div>
+
+      <div class="pearl-divider"></div>
+
+      <!-- NAVIGATION TABS -->
+      <div class="tab-bar">
+        <button class="nav-tab active" onmouseenter="playPop()" onclick="switchTab(event, 'home')">Home</button>
+        <button class="nav-tab" onmouseenter="playPop()" onclick="switchTab(event, 'about')">About Me</button>
+        <button class="nav-tab" onmouseenter="playPop()" onclick="switchTab(event, 'gallery')">Gallery</button>
+        <button class="nav-tab" onmouseenter="playPop()" onclick="switchTab(event, 'comms')">Comms</button>
+      </div>
+
+      <div class="pearl-divider"></div>
+
+      <!-- MAIN SCROLLABLE VIEWPORT -->
+      <div class="content-viewport">
+
+        <!-- 1. HOME TAB -->
+        <div id="home" class="tab-view active">
+          <div class="home-split">
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="ribbon-header">♡ Welcome ♡</div>
+              <div class="scroll-area" style="height: 148px;">
+                <strong>add intro title here!</strong><br>
+                Add your welcome message, bio, or site rules right here. This box scrolls automatically when you paste a lot of text so the card never stretches out!
+                <br><br>
+                • <strong>byf:</strong> add note here<br>
+                • <strong>dni:</strong> add basic dni here
+              </div>
+              <div class="mini-deco-grid">
+                <div class="mini-square" onmouseenter="playPop()">[img 1]</div>
+                <div class="mini-square" onmouseenter="playPop()">[img 2]</div>
+                <div class="mini-square" onmouseenter="playPop()">[img 3]</div>
+                <div class="mini-square" onmouseenter="playPop()">[img 4]</div>
+              </div>
+            </div>
+
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="feature-photo" onmouseenter="playSparkle()">
+                <!-- Replace with <img src="FEATURE_URL"> -->
+                [ add featured<br>gyaru / oc img ]
+              </div>
+              <div class="scroll-area" style="height: 92px;">
+                <span class="tag-badge">note</span> Add a cute caption, mood update, or character blurb here! Scrollable if it gets long~
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ABOUT ME TAB -->
+        <div id="about" class="tab-view">
+          <div class="about-top-grid">
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="ribbon-header">♔ Profile Table</div>
+              <table class="stats-table">
+                <tr><td>name</td><td>add name here</td></tr>
+                <tr><td>pronouns</td><td>add pronouns</td></tr>
+                <tr><td>timezone</td><td>add tz (est/pst)</td></tr>
+                <tr><td>status</td><td>add status ♡</td></tr>
+                <tr><td>favs</td><td>add favs here</td></tr>
+              </table>
+            </div>
+
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="ribbon-header">♡ Likes / Dislikes</div>
+              <div class="bubble-pool" style="max-height: 112px;">
+                <span class="bubble" onmouseenter="playPop()">#add like 1</span>
+                <span class="bubble" onmouseenter="playPop()">#hime gyaru</span>
+                <span class="bubble" onmouseenter="playPop()">#pink & lace</span>
+                <span class="bubble" onmouseenter="playPop()">#add like 2</span>
+                <span class="bubble dark" onmouseenter="playPop()">#add dislike 1</span>
+                <span class="bubble dark" onmouseenter="playPop()">#add dislike 2</span>
+                <span class="bubble dark" onmouseenter="playPop()">#add dislike 3</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gyaru-panel">
+            <div class="ribbon-header">✿ Interests & Fandoms (Scroll)</div>
+            <div class="bubble-pool" style="max-height: 62px;">
+              <span class="bubble gold" onmouseenter="playPop()">#add fandom 1</span>
+              <span class="bubble" onmouseenter="playPop()">#add interest 2</span>
+              <span class="bubble gold" onmouseenter="playPop()">#add game/anime</span>
+              <span class="bubble" onmouseenter="playPop()">#add music artist</span>
+              <span class="bubble gold" onmouseenter="playPop()">#add hobby</span>
+              <span class="bubble" onmouseenter="playPop()">#add interest 6</span>
+              <span class="bubble gold" onmouseenter="playPop()">#add interest 7</span>
+              <span class="bubble" onmouseenter="playPop()">#add interest 8</span>
+            </div>
+          </div>
+
+          <div class="socials-row">
+            <a href="#" class="social-btn" onmouseenter="playPop()" onclick="playChime()">♡ twitter/x</a>
+            <a href="#" class="social-btn" onmouseenter="playPop()" onclick="playChime()">✿ instagram</a>
+            <a href="#" class="social-btn" onmouseenter="playPop()" onclick="playChime()">♔ toyhouse</a>
+            <a href="#" class="social-btn" onmouseenter="playPop()" onclick="playChime()">✧ vgen/carrd</a>
+          </div>
+        </div>
+
+        <!-- 3. GALLERY TAB -->
+        <div id="gallery" class="tab-view">
+          <div class="gyaru-panel">
+            <div class="ribbon-header">♔ Art & Deco Gallery (Scroll)</div>
+            <div class="gallery-bento">
+              <div class="gal-item wide" onmouseenter="playSparkle()">[ add wide banner / header art here ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 1 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 2 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 3 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 4 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 5 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 6 ]</div>
+              <div class="gal-item" onmouseenter="playSparkle()">[ add art 7 ]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. COMMS TAB -->
+        <div id="comms" class="tab-view">
+          <div class="comms-split">
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="ribbon-header">✎ Pricing Table</div>
+              <table class="price-matrix">
+                <tr>
+                  <th>Type</th>
+                  <th>Sketch</th>
+                  <th>Flats</th>
+                  <th>Render</th>
+                </tr>
+                <tr>
+                  <td>Bust</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                </tr>
+                <tr>
+                  <td>Half</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                </tr>
+                <tr>
+                  <td>Full</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                </tr>
+                <tr>
+                  <td>Chibi</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                  <td>$00</td>
+                </tr>
+              </table>
+              <div class="scroll-area" style="height: 112px; font-size: 11px;">
+                <strong>♡ Note / Payment:</strong><br>
+                › Add payment methods (PayPal, CashApp, VGen) here.<br>
+                › Add turnaround time (e.g., 1–3 weeks) here.<br>
+                › Add extra character / complex design fees here.
+              </div>
+            </div>
+
+            <div class="gyaru-panel" style="margin-bottom:0;">
+              <div class="ribbon-header">♡ Will / Won't Draw</div>
+              <div class="scroll-area" style="height: 235px;">
+                <strong style="color: var(--hot-pink);">✓ Will Draw:</strong>
+                <ul class="rule-list" style="margin-bottom: 8px;">
+                  <li>✓ add item here (OCs, ships)</li>
+                  <li>✓ add item here</li>
+                  <li>✓ add item here</li>
+                  <li>✓ add item here</li>
+                </ul>
+                <strong style="color: var(--espresso);">× Won't Draw:</strong>
+                <ul class="rule-list">
+                  <li>× add item here (mecha, gore)</li>
+                  <li>× add item here</li>
+                  <li>× add item here</li>
+                  <li>× add item here</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pearl-divider"></div>
+
+      <!-- BOTTOM BLINKIES + ANIMATED MUSIC BAR -->
+      <div class="bottom-deck">
+        <div class="blinkie-track">
+          <div class="blinkie-box" onmouseenter="playPop()">[add blinkie 1]</div>
+          <div class="blinkie-box" onmouseenter="playPop()">[add blinkie 2]</div>
+          <div class="blinkie-box" onmouseenter="playPop()">[add blinkie 3]</div>
+          <div class="blinkie-box" onmouseenter="playPop()">[add blinkie 4]</div>
+        </div>
+        <div class="music-pill" onclick="playSparkle()">
+          <div class="eq-bars"><span></span><span></span><span></span></div>
+          <div class="marquee-wrap">
+            <span class="marquee-text">▶ now playing: add your song title & artist here ♡ ✧ ･ﾟ</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Glossy Tab Buttons -->
-    <nav class="nav-row" aria-label="Profile Tabs">
-      <button class="tab-btn active" data-tab="home">home</button>
-      <button class="tab-btn" data-tab="about">about</button>
-      <button class="tab-btn" data-tab="likes">likes</button>
-      <button class="tab-btn" data-tab="links">links</button>
-    </nav>
-
-    <div class="content-area">
-      <!-- TAB 1: HOME -->
-      <section class="tab-panel active" id="tab-home">
-        <div class="hero-box">
-          <!-- Replace ICON text with <img src="your-image.png" alt="avatar"> -->
-          <div class="avatar-frame">ICON<br>76x76</div>
-          <div class="hero-info">
-            <h1>display name</h1>
-            <div class="tag-strip">
-              <span class="mini-pill">pronouns</span>
-              <span class="mini-pill">timezone</span>
-              <span class="mini-pill">status: online</span>
-            </div>
-            <p>Short intro blurb goes right here. Keep it clean, cute, and easy to read at a glance.</p>
-          </div>
-        </div>
-
-        <div class="bento-grid">
-          <div class="info-card">
-            <div class="card-title">current mood</div>
-            <p>Listening to music, sketching layouts, and drinking something sweet.</p>
-          </div>
-          <div class="info-card">
-            <div class="card-title">quick note</div>
-            <ul>
-              <li>DMs open for mutuals</li>
-              <li>Check links tab for socials</li>
-              <li>Mobile + desktop friendly</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: ABOUT -->
-      <section class="tab-panel" id="tab-about">
-        <div class="info-card">
-          <div class="card-title">profile info</div>
-          <table class="mini-table">
-            <tr><td>name</td><td>Your Name / Alias</td></tr>
-            <tr><td>focus</td><td>Art, web design, or personal blog</td></tr>
-            <tr><td>dni</td><td>Standard basic criteria</td></tr>
-            <tr><td>extra</td><td>Add any extra note or mini bio here</td></tr>
-          </table>
-        </div>
-      </section>
-
-      <!-- TAB 3: LIKES -->
-      <section class="tab-panel" id="tab-likes">
-        <div class="bento-grid">
-          <div class="info-card">
-            <div class="card-title">favorites</div>
-            <ul>
-              <li>Strawberry milk & desserts</li>
-              <li>Glossy Y2K / retro UI</li>
-              <li>Character design & playlists</li>
-            </ul>
-          </div>
-          <div class="info-card">
-            <div class="card-title">media & aesthetics</div>
-            <ul>
-              <li>Favorite game / show #1</li>
-              <li>Favorite album / artist #2</li>
-              <li>Polka dots & cream palettes</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: LINKS -->
-      <section class="tab-panel" id="tab-links">
-        <div class="info-card" style="margin-bottom: 10px;">
-          <div class="card-title">where to find me</div>
-          <div class="link-stack">
-            <a class="jelly-link" href="#" target="_blank" rel="noopener">instagram</a>
-            <a class="jelly-link" href="#" target="_blank" rel="noopener">x / twitter</a>
-            <a class="jelly-link" href="#" target="_blank" rel="noopener">toyhouse</a>
-            <a class="jelly-link" href="#" target="_blank" rel="noopener">spotify</a>
-          </div>
-        </div>
-      </section>
+    <div class="credit-bar">
+      f2u hime gyaru template by zxo • do not remove credit ♡
     </div>
+  </div>
 
-    <footer class="footer-bar">
-      <span>est. 2026</span>
-      <span>template by zxo</span>
-    </footer>
-  </main>
+<script>
+  /* =========================================
+     WEB AUDIO API CUTE SOUND SYNTHESIZER
+     ========================================= */
+  let audioCtx = null;
+  let sfxEnabled = true;
 
-  <script>
-    const buttons = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".tab-panel");
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
+  function toggleSfx() {
+    initAudio();
+    sfxEnabled = !sfxEnabled;
+    const btn = document.getElementById('sfx-btn');
+    btn.textContent = sfxEnabled ? '♪ sfx: on' : '♪ sfx: off';
+    if (sfxEnabled) playChime();
+  }
+
+  // Soft bubble pop on hover
+  function playPop() {
+    if (!sfxEnabled || !audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.06);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.065);
+  }
+
+  // Cute two-note chime on tab switch / enter
+  function playChime() {
+    if (!sfxEnabled) return;
+    initAudio();
+    const notes = [783.99, 1046.50]; // G5 -> C6
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      const start = audioCtx.currentTime + i * 0.07;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.11, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + 0.19);
     });
-  </script>
+  }
+
+  // Twinkling arpeggio on gallery / music hover
+  function playSparkle() {
+    if (!sfxEnabled || !audioCtx) return;
+    const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      const start = audioCtx.currentTime + i * 0.04;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.05, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + 0.15);
+    });
+  }
+
+  /* =========================================
+     LOADING SCREEN SEQUENCE
+     ========================================= */
+  let loadPct = 0;
+  const fillEl = document.getElementById('progress-fill');
+  const statusEl = document.getElementById('loader-status');
+  const enterBtn = document.getElementById('enter-btn');
+
+  const loadTimer = setInterval(() => {
+    loadPct += Math.floor(Math.random() * 18) + 12;
+    if (loadPct >= 100) {
+      loadPct = 100;
+      clearInterval(loadTimer);
+      fillEl.style.width = '100%';
+      statusEl.textContent = 'ready! welcome princess ♡ (100%)';
+      enterBtn.style.display = 'inline-block';
+    } else {
+      fillEl.style.width = loadPct + '%';
+      statusEl.textContent = `polishing pearls & rhinestones (${loadPct}%)`;
+    }
+  }, 160);
+
+  function enterSite() {
+    initAudio();
+    playSparkle();
+    document.getElementById('loader-screen').classList.add('hidden');
+  }
+
+  /* =========================================
+     TAB SWITCHING
+     ========================================= */
+  function switchTab(evt, tabId) {
+    playChime();
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  /* =========================================
+     GLITTER CURSOR TRAIL (DESKTOP MOUSE)
+     ========================================= */
+  const sparkles = ['✧', '♡', '✿', '⋆', '♔'];
+  const colors = ['#ff6fa5', '#ffd166', '#ffffff', '#ff9ec4'];
+  let lastSparkleTime = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastSparkleTime < 45) return;
+    lastSparkleTime = now;
+
+    const el = document.createElement('span');
+    el.className = 'sparkle-particle';
+    el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    el.style.left = e.clientX + 'px';
+    el.style.top = e.clientY + 'px';
+    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 750);
+  });
+</script>
+
 </body>
 </html>
