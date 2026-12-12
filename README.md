@@ -1,7 +1,7 @@
 # ♔ Hime Gyaru F2U Template — README ♡ ✧
 
 > [!NOTE]
-> **f2u by zxo (AJ)** ٩(ˊᗜˋ*)و ✦  
+> **f2u** ٩(ˊᗜˋ*)و ✦  
 > A glossy, blinged-out hime gyaru profile template with a loading screen, clickable status/DM/obsession toggle pills, four tabs (**Home**, **About Me**, **Gallery**, **Blog**), sparkles, and Web Audio sound effects!
 
 ---
